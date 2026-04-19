@@ -1,0 +1,31 @@
+# Secrets — never commit these
+.env
+
+# Runtime data
+tasks.db
+*.db
+*.db-shm
+*.db-wal
+
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# macOS
+.DS_Store
+
+# Claude Code local settings
+.claude/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
