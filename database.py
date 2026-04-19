@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import aiosqlite
 from config import DB_PATH
 
