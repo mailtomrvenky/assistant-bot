@@ -26,6 +26,33 @@ update: .venv  ## Upgrade all dependencies to latest compatible versions
 start:  ## Start the bot (bootstraps venv automatically)
 	@bash start.sh
 
+# ── Deploy ────────────────────────────────────────────────────────────────────
+
+# Usage: make deploy SERVER=192.168.1.x
+#        make deploy SERVER=venky@192.168.1.x
+SERVER ?=
+
+.PHONY: deploy
+deploy:  ## Push to GitHub then deploy to server  (SERVER=<ip>)
+	@if [ -z "$(SERVER)" ]; then \
+	  echo "Usage: make deploy SERVER=<ip-or-user@ip>"; exit 1; fi
+	@echo "Pushing to GitHub..."
+	git push origin main
+	@echo "Deploying to $(SERVER)..."
+	ssh $(SERVER) 'cd ~/assistant-bot && bash scripts/deploy.sh'
+
+.PHONY: deploy-status
+deploy-status:  ## Show bot service status on server  (SERVER=<ip>)
+	@if [ -z "$(SERVER)" ]; then \
+	  echo "Usage: make deploy-status SERVER=<ip-or-user@ip>"; exit 1; fi
+	ssh $(SERVER) 'sudo systemctl status assistant-bot --no-pager -l'
+
+.PHONY: logs
+logs:  ## Tail live bot logs from server  (SERVER=<ip>)
+	@if [ -z "$(SERVER)" ]; then \
+	  echo "Usage: make logs SERVER=<ip-or-user@ip>"; exit 1; fi
+	ssh $(SERVER) 'sudo journalctl -u assistant-bot -f'
+
 # ── Test ──────────────────────────────────────────────────────────────────────
 
 .PHONY: test
